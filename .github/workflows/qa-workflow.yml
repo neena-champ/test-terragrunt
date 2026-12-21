@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "env/qa/**"
+      - "modules/**"
+      - "terragrunt.hcl"
+      - ".github/workflows/qa-workflow.yml"
+  workflow_dispatch:  
 
 env:
   region: us-east-2
@@ -40,13 +46,13 @@ jobs:
           aws-region: ${{ env.region }}
 
       - name: Terragrunt Plan
-        working-directory: env/dev
+        working-directory: env/qa
         run: terragrunt run-all plan --terragrunt-non-interactive
 
       - name: Terragrunt Apply
-        working-directory: env/dev
+        working-directory: env/qa
         run: terragrunt run-all apply --terragrunt-non-interactive
 
       #- name: Terragrunt Destroy
-      #  working-directory: env/dev
+      #  working-directory: env/qa
       #  run: terragrunt run-all destroy --terragrunt-non-interactive
