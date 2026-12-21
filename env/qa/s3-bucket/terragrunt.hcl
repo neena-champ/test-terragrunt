@@ -7,5 +7,5 @@ terraform {
 }
 
 inputs = {
-  bucket_name = "terragrunt-dev-s3-bucket-217079621926" # globally unique
+  bucket_name = "terragrunt-qa-s3-bucket-217079621926" # globally unique
 }
