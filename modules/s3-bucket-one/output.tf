@@ -1,7 +1,7 @@
-output "bucket_name" {
-  value = aws_s3_bucket.this.bucket
+output "bucket_names" {
+  value = [for b in aws_s3_bucket.this : b.bucket]
 }
 
-output "bucket_arn" {
-  value = aws_s3_bucket.this.arn
+output "bucket_arns" {
+  value = [for b in aws_s3_bucket.this : b.arn]
 }

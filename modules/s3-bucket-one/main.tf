@@ -1,8 +1,9 @@
 resource "aws_s3_bucket" "this" {
-  bucket = var.bucket_name
+  for_each = var.bucket_names
+  bucket   = each.value
 
   tags = {
-    Name        = var.bucket_name
+    Name        = each.value
     Environment = var.environment
   }
 }

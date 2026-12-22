@@ -1,6 +1,6 @@
-variable "bucket_name" {
-  description = "The name of the S3 bucket"
-  type        = string  
+variable "bucket_names" {
+  description = "The names of the S3 buckets"
+  type        = set(string)  
 }
 
 variable "region" {
